@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Add Subject | Study Planner</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <!-- Dashboard Styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+<!-- PAGE CONTENT -->
+<div class="page-container">
+    <div class="card">
+        <h2 class="card-title">
+            <i class="fa-solid fa-book-open"></i> Add New Subject
+        </h2>
+        <p class="card-subtitle">Create a subject to start adding study sessions</p>
+
+        <form id="subjectForm">
+
+            <div class="input-group">
+                <i class="fa-solid fa-book"></i>
+                <input type="text" id="subjectName" placeholder="Subject Name" required>
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-align-left"></i>
+                <input type="text" id="subjectDescription" placeholder="Short Description">
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Add Subject
+            </button>
+
+        </form>
+
+        <p class="switch-text">
+            <a href="user.html">⬅ Back to Dashboard</a>
+        </p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+
+<script src="js/navbar-user.js"></script>
+<script src="js/theme.js"></script>
+
+<!-- Load add-subject logic -->
+<script type="module" src="js/add-subject.js"></script>
+
+<!-- Notification dropdown handling -->
+<script type="module">
+import { getNotifications } from "./js/notifications.js";
+
+document.addEventListener("navbarLoaded", () => {
+
+    const notifBtn = document.getElementById("notifBtn");
+    const notifDropdown = document.getElementById("notifDropdown");
+    const notifListDiv = document.getElementById("notifList");
+    const notifCount = document.getElementById("notifCount");
+
+    function loadNotifications() {
+        const list = getNotifications();
+        notifCount.textContent = list.length;
+
+        if (list.length === 0) {
+            notifListDiv.innerHTML = `<p class="notif-empty">No new notifications</p>`;
+            return;
+        }
+
+        notifListDiv.innerHTML = list.map(n => `
+            <div style="padding:8px; border-bottom:1px solid #ddd;">
+                <p>${n.message}</p>
+                <small style="opacity:0.6">${n.time}</small>
+            </div>
+        `).join("");
+    }
+
+    loadNotifications();
+
+    notifBtn.addEventListener("click", () => {
+        notifDropdown.classList.toggle("show");
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".notif-icon") && !e.target.closest(".notif-dropdown")) {
+            notifDropdown.classList.remove("show");
+        }
+    });
+
+});
+</script>
+
+
+
+</body>
+</html>

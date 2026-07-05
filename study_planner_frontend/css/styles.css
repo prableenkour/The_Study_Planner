@@ -1,0 +1,789 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+.navbar {
+    width: 100%;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-left .logo {
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar a {
+    color: var(--text);
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+/* Theme Toggle Button */
+.theme-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.theme-btn:hover {
+    background: rgba(0,0,0,0.1);
+}
+
+/* ================================
+   UPDATED USERNAME STYLE
+================================ */
+
+.nav-username {
+    background: var(--input);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    border: 1px solid rgba(0,0,0,0.07);
+    transition: 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+}
+
+.nav-username:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-1px);
+    cursor: pointer;
+}
+
+/* ================================
+   PROFILE MENU & DROPDOWN
+================================ */
+
+.profile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid var(--primary);
+    object-fit: cover;
+    transition: 0.2s ease;
+}
+
+.profile-icon:hover {
+    transform: scale(1.08);
+}
+
+.dropdown {
+    position: absolute;
+    top: 55px;
+    right: 0;
+    width: 200px;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 12px;
+    display: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    animation: fadeIn 0.2s ease-out;
+    z-index: 200;
+}
+
+.dropdown.show {
+    display: block;
+}
+
+.dropdown-user {
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.dropdown-email {
+    font-size: 13px;
+    color: gray;
+    margin-top: -2px;
+    margin-bottom: 12px;
+}
+
+.dropdown a {
+    display: block;
+    padding: 8px 7px;
+    color: var(--text);
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.dropdown a:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+    background: var(--card);
+    color: var(--text);
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+}
+
+/* ================================
+   AUTH PAGES
+================================ */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+}
+
+.auth-card {
+    width: 380px;
+    background: var(--card);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    background: var(--input);
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.input-group i {
+    margin-right: 10px;
+    color: var(--text);
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+/* Auth Button */
+.auth-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-btn:hover {
+    opacity: 0.85;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.switch-text a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* ================================
+   ANIMATION
+================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ================================
+   DASHBOARD PAGE
+================================ */
+.page-container {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.welcome-title {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.dashboard-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+}
+
+.dash-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--card);
+    border-radius: 12px;
+    font-size: 18px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    transition: 0.25s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.dash-link:hover {
+    transform: translateY(-3px);
+    background: var(--input);
+}
+
+/* ================================
+   SMALL CARD (TODAY PAGE ETC.)
+================================ */
+.small-card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    margin-bottom: 16px;
+}
+
+.theme-btn {
+    padding: 8px 12px;
+    font-size: 1.4rem;
+    border-radius: 8px;
+}
+
+/* ================================
+   NOTIFICATION ICON
+================================ */
+.notif-icon {
+    position: relative;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.notif-icon:hover {
+    transform: scale(1.1);
+    color: var(--primary);
+}
+
+.notif-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #d62828;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.notif-dropdown {
+    position: absolute;
+    top: 55px;
+    right: 60px;
+    width: 230px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    padding: 12px;
+    display: none;
+    z-index: 300;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.notif-dropdown.show {
+    display: block;
+}
+
+.notif-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.notif-empty {
+    text-align: center;
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+/* ================================
+   REMINDER CARD
+================================ */
+.reminder-card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.reminder-card label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.reminder-card input[type="time"] {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: var(--input);
+    color: var(--text);
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+.reminder-card button {
+    padding: 10px 15px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.reminder-card button:hover {
+    opacity: 0.85;
+}
+
+/* ================================
+   ACHIEVEMENTS
+================================ */
+.badge-card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+.badge-card h3 {
+    margin-bottom: 10px;
+}
+
+.badge-list li {
+    background: var(--input);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-weight: 600;
+    list-style: none;
+    border-left: 4px solid var(--primary);
+}
+
+/* ================================
+   MOTIVATIONAL QUOTE WIDGET
+================================ */
+#quoteCard {
+    background: var(--card);
+    padding: 18px;
+    border-radius: 12px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.20);
+}
+
+#quoteText {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text);
+    opacity: 0.9;
+    text-align: center;
+    line-height: 1.4rem;
+}
+
+.charts-container{padding:8px}
+.cal-grid .cal-day{transition:0.12s}
+.cal-grid .cal-day:hover{transform:translateY(-4px)}
+.subject-item:hover{background:var(--input)}
+.note-card button{cursor:pointer}
+
+/* Ensure notification dropdown appears ABOVE everything */
+.notif-dropdown {
+    position: absolute !important;
+    z-index: 99999 !important;
+}
+
+/* Ensure the navbar is above page content */
+.navbar {
+    position: relative;
+    z-index: 9999;
+}
+
+/* Fix dropdown hidden behind navbar */
+.navbar {
+    position: relative;
+    z-index: 2000 !important;
+}
+
+/* Make notification dropdown float on top */
+.notif-dropdown {
+    position: absolute !important;
+    top: 55px;
+    right: 10px;
+    background: var(--card);
+    z-index: 5000 !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ensure notification bell stays clickable */
+.notif-icon {
+    position: relative;
+    z-index: 5001 !important;
+}
+
+/* Cards (which cover dropdown) must be lower */
+.card, .page-container {
+    position: relative;
+    z-index: 1 !important;
+}
+
+/* ============================
+   SESSION LIST CARD
+============================ */
+.session-list-card {
+    margin-top: 25px;
+    padding: 20px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.session-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg2);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+}
+
+.session-item strong {
+    font-size: 1rem;
+}
+
+.session-item small {
+    opacity: 0.7;
+    font-size: 0.85rem;
+}
+
+.session-item em {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* ACTION BUTTONS */
+.session-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+    background: #3498db;
+    border: none;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+.edit-btn:hover {
+    background: #2980b9;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+/* ============================
+   MODAL STYLES
+============================ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--card);
+    width: 350px;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    animation: popup 0.25s ease-out;
+}
+
+@keyframes popup {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ============================
+   MODAL OVERLAY
+============================ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(3px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================
+   MODAL WINDOW
+============================ */
+.modal-content {
+    width: 380px;
+    background: var(--card);
+    padding: 25px 22px;
+    border-radius: 18px;
+    box-shadow: 0px 15px 45px rgba(0,0,0,0.35);
+    animation: modalFadeIn 0.28s ease-out;
+    background-color: var(--card) !important;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================
+   TEXT & LABELS INSIDE POPUP
+============================ */
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.modal-content label {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    display: block;
+    opacity: 0.8;
+}
+
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+/* ============================
+   BUTTONS
+============================ */
+.modal-buttons {
+    margin-top: 5px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.modal-buttons .btn-primary {
+    background: #6a4dfc;
+    padding: 9px 20px;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.modal-buttons .btn-primary:hover {
+    background: #5a40e0;
+}
+
+.modal-buttons .btn-secondary {
+    background: var(--bg2);
+    padding: 9px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: 0.2s;
+}
+
+.modal-buttons .btn-secondary:hover {
+    opacity: 0.75;
+}
+
+/* ============================
+   MODAL COLOR FIXES
+============================ */
+.modal-content {
+    background: #ffffff !important;
+    color: #000 !important;
+}
+
+body.dark .modal-content {
+    background: #1f1f1f !important;
+    color: #fff !important;
+}
+
+/* ==============================================================
+   🔥 FINAL FIX — MAKE NOTIFICATION ICON ALWAYS CLICKABLE
+   (LAST SECTION — DOES NOT CHANGE ANY OTHER STYLES)
+============================================================== */
+
+.notif-icon {
+    position: relative !important;
+    z-index: 999999 !important;
+    pointer-events: auto !important;
+}
+
+.notif-dropdown {
+    position: absolute !important;
+    z-index: 1000000 !important;
+    pointer-events: auto !important;
+}
+
+/* Prevent hidden modal overlay from blocking clicks */
+.modal {
+    pointer-events: none !important;
+}
+
+.modal:not(.hidden) {
+    pointer-events: auto !important;
+}
+
+/* ========================================================
+   FINAL FIX — Stop hidden modal from blocking navbar click
+======================================================== */
+.modal.hidden {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+.modal {
+    pointer-events: none !important;
+}
+
+.modal:not(.hidden) {
+    pointer-events: auto !important;
+}

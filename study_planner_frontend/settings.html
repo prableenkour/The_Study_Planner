@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings | Study Planner</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .settings-box {
+            max-width: 650px;
+            margin: 40px auto;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .settings-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .setting-item {
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--input);
+            padding: 12px 15px;
+            border-radius: 10px;
+        }
+
+        .setting-item span {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Toggle switch */
+        .switch {
+            position: relative;
+            width: 45px;
+            height: 22px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+            border-radius: 22px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            bottom: 2px;
+            background: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(23px);
+        }
+
+        /* Buttons */
+        .danger-btn {
+            background: #d62828;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+        }
+
+        .danger-btn:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="settings-box">
+
+    <h2 class="settings-title">⚙️ Settings</h2>
+
+    <!-- ACCOUNT -->
+    <div class="section-title">Account</div>
+
+    <div class="setting-item">
+        <span>Username</span>
+        <span id="accUsername" style="font-weight:600;"></span>
+    </div>
+
+    <div class="setting-item">
+        <span>Email</span>
+        <span id="accEmail" style="font-weight:600;"></span>
+    </div>
+
+    <a href="profile.html" style="text-decoration:none;">
+        <div class="setting-item" style="justify-content:center; font-weight:600; color:var(--primary); cursor:pointer;">
+            Edit Profile
+        </div>
+    </a>
+
+    <a href="change-password.html" style="text-decoration:none;">
+        <div class="setting-item" style="justify-content:center; font-weight:600; color:var(--primary); cursor:pointer;">
+            Change Password
+        </div>
+    </a>
+
+
+    <!-- APPEARANCE -->
+    <div class="section-title">Appearance</div>
+
+    <div class="setting-item">
+        <span>Dark / Light Theme</span>
+        <button class="theme-btn"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+    <div class="section-title">Notifications</div>
+
+    <div class="setting-item">
+        <span>Enable Notifications</span>
+        <label class="switch">
+            <input type="checkbox" id="notifyToggle">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+
+    <!-- DELETE ACCOUNT -->
+    <button class="danger-btn" id="deleteAccount">Delete Account</button>
+	<div class="small-card">
+	  <label>Daily Study Reminder:</label>
+	  <input type="time" id="reminderTime">
+	  <button onclick="saveReminder()">Save</button>
+	</div>
+
+
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/reminder.js"></script>
+
+
+<script>
+    // Load account info
+    document.getElementById("accUsername").textContent =
+        localStorage.getItem("username") || "N/A";
+
+    document.getElementById("accEmail").textContent =
+        localStorage.getItem("email") || "N/A";
+
+    // Notification toggle save
+    document.getElementById("notifyToggle").checked =
+        localStorage.getItem("notifications") === "true";
+
+    document.getElementById("notifyToggle").addEventListener("change", () => {
+        localStorage.setItem("notifications",
+            document.getElementById("notifyToggle").checked);
+    });
+
+    // Delete account
+    document.getElementById("deleteAccount").addEventListener("click", () => {
+        if (!confirm("Are you sure? This cannot be undone!")) return;
+
+        localStorage.clear();
+        alert("Account deleted.");
+        window.location.href = "login.html";
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Study Session | Study Planner</title>
+
+    <!-- Global Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <!-- Dashboard styles -->
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div id="navbar"></div>
+
+<!-- PAGE CONTENT -->
+<div class="page-container">
+
+    <div class="card">
+        <h2 class="card-title">
+            <i class="fa-solid fa-clock"></i> Add Study Session
+        </h2>
+        <p class="card-subtitle">Log your daily study activity</p>
+
+        <form id="sessionForm">
+
+            <!-- SUBJECT DROPDOWN -->
+            <div class="input-group">
+                <i class="fa-solid fa-book"></i>
+                <select id="subjectDropdown" required>
+                    <option value="">Select Subject</option>
+                </select>
+            </div>
+
+            <!-- DATE -->
+            <div class="input-group">
+                <i class="fa-solid fa-calendar"></i>
+                <input type="date" id="sessionDate" required>
+            </div>
+
+            <!-- DURATION -->
+            <div class="input-group">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <input type="number" id="sessionDuration" placeholder="Duration (minutes)" required>
+            </div>
+
+            <!-- NOTES -->
+            <div class="input-group">
+                <i class="fa-solid fa-note-sticky"></i>
+                <textarea id="sessionNotes" rows="3" placeholder="Notes (optional)"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-plus"></i> Add Session
+            </button>
+
+        </form>
+
+        <p class="switch-text">
+            <a href="user.html">⬅ Back to Dashboard</a>
+        </p>
+    </div>
+
+    <!-- 🔥 NEW: SESSION LIST -->
+    <div class="session-list-card">
+        <h3>Your Sessions</h3>
+        <div id="sessionList"></div>
+    </div>
+
+</div>
+
+<!-- 🔥 NEW: EDIT MODAL -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-content">
+        <h3>Edit Study Session</h3>
+
+        <label>Subject</label>
+        <select id="editSubject"></select>
+
+        <label>Date</label>
+        <input type="date" id="editDate">
+
+        <label>Duration (minutes)</label>
+        <input type="number" id="editDuration">
+
+        <label>Notes</label>
+        <textarea id="editNotes" rows="3"></textarea>
+
+        <div class="modal-buttons">
+            <button id="saveEditBtn" class="btn-primary">Save</button>
+            <button onclick="closeEditModal()" class="btn-secondary">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div id="footer"></div>
+
+<script src="js/navbar-user.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/add-session.js"></script>
+
+</body>
+</html>

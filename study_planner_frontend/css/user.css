@@ -1,0 +1,70 @@
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: var(--card);
+    padding: 20px;
+    color: var(--text);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+}
+
+.sidebar .logo {
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+}
+
+.user-info {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: var(--input);
+    border-radius: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+.logout-btn {
+    margin-top: 40px;
+    width: 100%;
+    padding: 10px;
+    background: crimson;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* MAIN CONTENT */
+.content {
+    flex: 1;
+    padding: 30px;
+    background: var(--bg);
+    color: var(--text);
+}
+/* small form tweaks */
+.panel { background: var(--card); padding: 18px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+.panel input, .panel select { display:block; margin:8px 0 12px; padding:8px; width:100%; border-radius:6px; border:none; background:var(--input); color:var(--text); }
+.panel button { padding:10px 12px; border-radius:8px; border:none; background:var(--primary); color:white; cursor:pointer; }
+.subject-grid { display:flex; gap:12px; flex-wrap:wrap; list-style:none; padding:0; }
+.subject-item { width:220px; padding:12px; border-radius:10px; background:var(--card); box-shadow:0 4px 8px rgba(0,0,0,0.06); }
+.session-list { list-style:none; padding:0; }
+.progress-list { list-style:none; padding:0; }

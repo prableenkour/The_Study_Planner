@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile | Study Planner</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .profile-container {
+            max-width: 650px;
+            margin: 50px auto;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .edit-btn, .save-btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--primary);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .field-label {
+            font-weight: bold;
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .field-value {
+            background: var(--input);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="profile-container">
+
+    <h2>My Profile</h2>
+
+    <img id="profilePreview" class="profile-img"
+         src="https://i.ibb.co/4pDNDk1/avatar.png" alt="Profile">
+
+    <br>
+    <label for="profileUpload" class="edit-btn">Change Photo</label>
+    <input type="file" id="profileUpload" accept="image/*" style="display:none">
+
+    <div class="field-label">Username:</div>
+    <div class="field-value" id="usernameField"></div>
+
+    <div class="field-label">Full Name:</div>
+    <div class="field-value" id="fullNameField"></div>
+
+    <div class="field-label">Email:</div>
+    <div class="field-value" id="emailField"></div>
+
+    <button id="editBtn" class="edit-btn">Edit Profile</button>
+    <button id="saveBtn" class="save-btn" style="display:none;">Save</button>
+
+</div>
+<div class="small-card">
+    <h3>Achievements</h3>
+    <ul id="badgeList"></ul>
+</div>
+
+<script>
+    const badges = JSON.parse(localStorage.getItem("badges")) || [];
+    const list = document.getElementById("badgeList");
+    badges.forEach(b => list.innerHTML += `<li>${b}</li>`);
+</script>
+
+
+<script>
+    // Load data from localStorage
+    const username = localStorage.getItem("username");
+    const fullName = localStorage.getItem("fullName");
+    const email = localStorage.getItem("email");
+    const savedPic = localStorage.getItem("profilePic");
+
+    document.getElementById("usernameField").textContent = username || "";
+    document.getElementById("fullNameField").textContent = fullName || "";
+    document.getElementById("emailField").textContent = email || "";
+
+    if (savedPic) {
+        document.getElementById("profilePreview").src = savedPic;
+    }
+
+    // Upload new image + save
+    document.getElementById("profileUpload").addEventListener("change", function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            localStorage.setItem("profilePic", reader.result);
+            document.getElementById("profilePreview").src = reader.result;
+            alert("Profile picture updated!");
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Switch to edit mode
+    document.getElementById("editBtn").addEventListener("click", () => {
+        const fields = ["usernameField", "fullNameField", "emailField"];
+
+        fields.forEach(id => {
+            const value = document.getElementById(id).textContent;
+            document.getElementById(id).innerHTML =
+                `<input id="${id}Input" type="text" value="${value}" 
+                 style="width:100%; padding:10px; border-radius:8px;">`;
+        });
+
+        document.getElementById("editBtn").style.display = "none";
+        document.getElementById("saveBtn").style.display = "inline-block";
+    });
+
+    // Save edited data
+    document.getElementById("saveBtn").addEventListener("click", () => {
+        const newUsername = document.getElementById("usernameFieldInput").value;
+        const newFullName = document.getElementById("fullNameFieldInput").value;
+        const newEmail = document.getElementById("emailFieldInput").value;
+
+        localStorage.setItem("username", newUsername);
+        localStorage.setItem("fullName", newFullName);
+        localStorage.setItem("email", newEmail);
+
+        alert("Profile updated!");
+        location.reload();
+    });
+</script>
+
+</body>
+</html>

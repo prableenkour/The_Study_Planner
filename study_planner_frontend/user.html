@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Dashboard | Study Planner</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Light Theme -->
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Protect page -->
+    <script>
+        const token = localStorage.getItem("token");
+        if (!token) window.location.href = "login.html";
+    </script>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <h2 class="logo">📘 Study Planner</h2>
+    </div>
+
+   
+		<div class="nav-right">
+
+		    <!-- Notification Icon -->
+		    <div class="notif-icon" id="notifBtn">
+		        <i class="fa-solid fa-bell"></i>
+		        <span class="notif-badge" id="notifCount">3</span> <!-- optional -->
+		    </div>
+
+		    <button class="theme-btn"><i class="fa-solid fa-circle-half-stroke"></i></button>
+
+        <!-- Profile Dropdown -->
+        <div class="profile-menu">
+            <span class="nav-username" id="navUserName">User</span>
+            <img src="https://i.ibb.co/4pDNDk1/avatar.png" class="profile-icon" id="profileBtn">
+
+            <div class="dropdown" id="dropdownMenu">
+                <p class="dropdown-user" id="dropdownUsername">User</p>
+                <p class="dropdown-email" id="dropdownEmail">email</p>
+
+                <hr style="margin: 8px 0; opacity:0.4;">
+
+                <a href="profile.html"><i class="fa-solid fa-user"></i> Profile</a>
+                <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a id="dropdownLogout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </div>
+		<!-- Notification Dropdown -->
+		<div class="notif-dropdown" id="notifDropdown">
+		    <p class="notif-title">Notifications</p>
+		    <div id="notifList">
+		        <p class="notif-empty">No new notifications</p>
+		    </div>
+		</div>
+
+
+    </div>
+</nav>
+
+<div class="page-container">
+
+    <h1 class="welcome-title">👋 Welcome, <span id="usernameText">User</span>!</h1>
+    <p class="subtitle">Your study dashboard</p>
+
+    <div class="dashboard-links">
+
+        <a href="add-subject.html" class="dash-link">
+            <i class="fa-solid fa-book"></i>
+            Add Subject
+        </a>
+
+        <a href="add-session.html" class="dash-link">
+            <i class="fa-solid fa-clock"></i>
+            Add Study Session
+        </a>
+
+        <a href="today.html" class="dash-link">
+            <i class="fa-solid fa-calendar-day"></i>
+            Today's Study
+        </a>
+
+        <a href="progress.html" class="dash-link">
+            <i class="fa-solid fa-chart-line"></i>
+            Progress Report
+        </a>
+		<a href="pomodoro.html" class="dash-link">
+		  <i class="fa-solid fa-stopwatch"></i> Pomodoro
+		</a>
+		<a href="todo.html" class="dash-link">
+		  <i class="fa-solid fa-list"></i> To-Do
+		</a>
+		
+		<a href="progress_chart.html" class="dash-link">
+		  <i class="fa-solid fa-chart-simple"></i> Progress Chart
+		</a>
+
+		<a href="calendar.html" class="dash-link">
+		  <i class="fa-solid fa-calendar"></i> Calendar
+		</a>
+
+		<a href="notes.html" class="dash-link">
+		  <i class="fa-solid fa-note-sticky"></i> Notes
+		</a>
+
+		<a href="session-timer.html" class="dash-link">
+		  <i class="fa-solid fa-stopwatch"></i> Timer
+		</a>
+
+		<div class="small-card" id="quoteCard">
+				    <p id="quoteText">Loading quote...</p>
+				</div>
+				
+    </div>
+
+</div>
+
+
+<script src="js/streak.js"></script>
+<script>
+  const s = computeStreaks();
+  document.getElementById("streakCur").textContent = s.current;
+  document.getElementById("streakLong").textContent = s.longest;
+</script>
+
+
+<footer class="footer">
+    <p>© 2025 Study Planner • All Rights Reserved</p>
+</footer>
+
+<script src="js/theme.js"></script>
+<script src="js/quotes.js"></script>
+
+<script>
+
+    // Load details from localStorage
+    const username = localStorage.getItem("username");
+    const email = localStorage.getItem("email");
+    const profilePic = localStorage.getItem("profilePic");
+
+    // NAVBAR username
+    document.getElementById("navUserName").textContent = username;
+
+    // Dropdown username & email
+    document.getElementById("dropdownUsername").textContent = username;
+    document.getElementById("dropdownEmail").textContent = email;
+
+    // Welcome message
+    document.getElementById("usernameText").textContent = username;
+
+    // Profile picture
+    if (profilePic) {
+        document.getElementById("profileBtn").src = profilePic;
+    }
+
+    // Logout
+    const doLogout = () => {
+        localStorage.clear();
+        alert("Logged out successfully!");
+        window.location.href = "login.html";
+    };
+    document.getElementById("dropdownLogout").addEventListener("click", doLogout);
+
+    // Dropdown toggle
+    const profileBtn = document.getElementById("profileBtn");
+    const dropdownMenu = document.getElementById("dropdownMenu");
+
+    profileBtn.addEventListener("click", () => {
+        dropdownMenu.classList.toggle("show");
+    });
+
+    // Close dropdown
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".profile-menu")) {
+            dropdownMenu.classList.remove("show");
+        }
+    });
+</script>
+<script>
+    const notifBtn = document.getElementById("notifBtn");
+    const notifDropdown = document.getElementById("notifDropdown");
+
+    notifBtn.addEventListener("click", () => {
+        notifDropdown.classList.toggle("show");
+    });
+
+    // Close dropdown on outside click
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".notif-icon") && !e.target.closest(".notif-dropdown")) {
+            notifDropdown.classList.remove("show");
+        }
+    });
+</script>
+
+<script type="module">
+    import { getNotifications, addNotification, clearNotifications } from "./js/notifications.js";
+
+    const notifListDiv = document.getElementById("notifList");
+    const notifCount = document.getElementById("notifCount");
+
+    function loadNotifications() {
+        const list = getNotifications();
+
+        // Update badge count
+        notifCount.textContent = list.length;
+
+        if (list.length === 0) {
+            notifListDiv.innerHTML = `<p class="notif-empty">No new notifications</p>`;
+            return;
+        }
+
+        notifListDiv.innerHTML = list.map(n => `
+            <div style="padding:8px; border-bottom:1px solid #ddd;">
+                <p>${n.message}</p>
+                <small style="opacity:0.6">${n.time}</small>
+            </div>
+        `).join("");
+    }
+
+    // Load on page open
+    loadNotifications();
+
+    // Example: Add notifications on some events
+    // addNotification("Welcome back!");
+
+    // OPTIONAL: Clear notifications when dropdown opens
+	document.getElementById("notifBtn").addEventListener("click", () => {
+	    loadNotifications(); // simply reload notifications, don't clear
+	});
+
+</script>
+
+</body>
+</html>

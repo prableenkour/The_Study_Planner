@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+
+    <!-- Base styles -->
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Theme file -->
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js for dashboard analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        if (localStorage.getItem("role") !== "ROLE_ADMIN") {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="admin-container">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-header">
+            <h2 class="logo">🛠 Admin</h2>
+
+            <!-- Theme Switch -->
+            <button class="theme-btn">
+                <i class="fa-solid fa-circle-half-stroke"></i>
+            </button>
+        </div>
+
+        <!-- Navigation -->
+        <ul>
+            <li><a href="#" id="btnStats"><i class="fa-solid fa-gauge-high"></i> <span>Dashboard</span></a></li>
+            <li><a href="#" id="btnUsers"><i class="fa-solid fa-users"></i> <span>Users</span></a></li>
+            <li><a href="#" id="btnReports"><i class="fa-solid fa-chart-pie"></i> <span>Reports</span></a></li>
+        </ul>
+
+        <!-- Logout -->
+        <button id="logoutBtn" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-content">
+        <h1 class="page-title">Admin Dashboard</h1>
+
+        <!-- Dynamic Content -->
+        <div id="adminContentArea"></div>
+    </main>
+</div>
+
+<script src="js/theme.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

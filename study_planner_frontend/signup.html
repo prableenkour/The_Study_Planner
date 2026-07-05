@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup | Study Planner</title>
+
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" class="theme">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Join Study Planner and get started!</p>
+
+        <form id="signupForm">
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="fullName" placeholder="Full Name" required />
+            </div>
+			<div class="input-group">
+			    <i class="fa-solid fa-envelope"></i>
+			    <input type="email" id="email" placeholder="Email" required />
+			</div>
+
+
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="text" id="username" placeholder="Username" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required />
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-user-shield"></i>
+                <select id="role">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                <i class="fa-solid fa-user-plus"></i> Sign Up
+            </button>
+        </form>
+
+        <p class="switch-text">
+            Already registered?
+            <a href="login.html">Login here</a>
+        </p>
+    </div>
+</div>
+
+<div id="footer"></div>
+
+<!-- Scripts -->
+<script src="js/components.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
+

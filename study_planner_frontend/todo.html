@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List | Study Planner</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/light.css" class="theme">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .todo-container { width: 420px; margin: 50px auto; }
+        .todo-input { display: flex; gap: 10px; }
+        .todo-input input {
+            flex: 1; padding: 12px;
+            border-radius: 10px; border: none;
+            background: var(--input); color: var(--text);
+        }
+        .todo-input button {
+            padding: 12px 18px;
+            background: var(--primary); color: white;
+            border: none; border-radius: 10px; cursor: pointer;
+        }
+        .todo-list { margin-top: 25px; }
+        .task {
+            background: var(--card); padding: 12px;
+            border-radius: 10px; margin-top: 10px;
+            display: flex; justify-content: space-between;
+        }
+        .task.complete { opacity: 0.6; text-decoration: line-through; }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar"><h2 class="logo">📋 To-Do List</h2></nav>
+
+    <div class="todo-container">
+        <div class="todo-input">
+            <input id="taskInput" placeholder="Add a task...">
+            <button onclick="addTask()">Add</button>
+        </div>
+
+        <div class="todo-list" id="taskList"></div>
+    </div>
+
+    <script src="js/todo.js"></script>
+</body>
+</html>
